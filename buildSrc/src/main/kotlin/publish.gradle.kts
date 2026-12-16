@@ -8,7 +8,6 @@ import org.jetbrains.dokka.gradle.engine.parameters.VisibilityModifier
 plugins {
     id("com.vanniktech.maven.publish")
     id("org.jetbrains.dokka")
-    id("org.jetbrains.dokka-javadoc")
     id("org.jetbrains.kotlinx.kover")
 }
 
@@ -26,7 +25,7 @@ dokka {
 
 mavenPublishing {
     configureBasedOnAppliedPlugins(
-        javadocJar = JavadocJar.Dokka("dokkaGenerateJavadoc"),
+        javadocJar = JavadocJar.Dokka("dokkaHtml"),
         sourcesJar = SourcesJar.Sources(),
     )
 

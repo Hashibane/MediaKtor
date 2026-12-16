@@ -1,6 +1,6 @@
 plugins {
     id("buildsrc.convention.publish")
-    id("buildsrc.convention.kotlin-kmp")
+    id("buildsrc.convention.kotlin-kmp-jvm")
 }
 
 kotlin {

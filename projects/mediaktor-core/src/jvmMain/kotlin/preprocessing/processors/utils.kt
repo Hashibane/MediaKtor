@@ -125,8 +125,9 @@ internal fun addMetadata(handlerRegistry: MutableMap<TypeName, MutableList<Handl
         origin = function.containingFile,
         lifecycle = when (val lifecycle =
             functionAnnotationArgs?.find { it.name?.asString() == "lifespan" }?.value.toString()) {
-            "HandlerLifespan.SINGLE" -> HandlerLifespan.SINGLE
-            "HandlerLifespan.FACTORY" -> HandlerLifespan.FACTORY
+            "HandlerLifespan.${HandlerLifespan.SINGLE}" -> HandlerLifespan.SINGLE
+            "HandlerLifespan.${HandlerLifespan.FACTORY}" -> HandlerLifespan.FACTORY
+            "null" -> getDefaultLifespan(handlerDescriptor)
             else -> throw PreprocessingException(
                 "Unknown lifecycle specifier $lifecycle on" +
                         " handler function $functionName. Expected SINGLE or FACTORY"
@@ -142,14 +143,15 @@ internal fun addMetadata(handlerRegistry: MutableMap<TypeName, MutableList<Handl
 
             val notificationMetadata = NotificationHandlerMetadata(
                 when (parallel) {
-                    "NotificationParallel.SEQUENTIAL" -> NotificationParallel.SEQUENTIAL
-                    "NotificationParallel.PARALLEL" -> NotificationParallel.PARALLEL
+                    "NotificationParallel.${NotificationParallel.SEQUENTIAL}" -> NotificationParallel.SEQUENTIAL
+                    "NotificationParallel.${NotificationParallel.PARALLEL}" -> NotificationParallel.PARALLEL
+                    "null" -> getDefaultParallel(handlerDescriptor)
                     else -> throw PreprocessingException(
                         "Unknown parallel specifier $parallel on" +
                                 " notification function $functionName. Expected SEQUENTIAL or PARALLEL"
                     )
                 },
-                order.toInt()
+                order.toIntOrNull() ?: getDefaultOrder(handlerDescriptor)
             )
             handlerRegistry.extend(resolvedRequestArg.toTypeName(),
                 NotificationHandler(handlerMetadata, notificationMetadata)
@@ -183,6 +185,7 @@ internal fun addMetadata(handlerRegistry: MutableMap<TypeName, MutableList<Handl
                     "PipelineTarget.${PipelineTarget.REQUESTS}" -> PipelineTarget.REQUESTS
                     "PipelineTarget.${PipelineTarget.NOTIFICATIONS}" -> PipelineTarget.NOTIFICATIONS
                     "PipelineTarget.${PipelineTarget.BOTH}" -> PipelineTarget.BOTH
+                    "null" -> getDefaultTarget(handlerDescriptor)
                     else -> throw PreprocessingException(
                         "Unknown target specifier $target on" +
                                 " pipeline function $functionName. Expected ${PipelineTarget.REQUEST_MATCH}, " +
@@ -198,7 +201,7 @@ internal fun addMetadata(handlerRegistry: MutableMap<TypeName, MutableList<Handl
 
                 val pipelineMetadata = PipelineMetadata(
                     nextReturnType,
-                    order.toInt(),
+                    order.toIntOrNull() ?: getDefaultOrder(handlerDescriptor),
                     pipelineTarget
                 )
                 handlerRegistry.extend(resolvedRequestArg.toTypeName(),

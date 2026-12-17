@@ -4,6 +4,9 @@ plugins {
     id("org.jetbrains.kotlin.multiplatform")
 }
 
+group = rootProject.group
+version = rootProject.version
+
 kotlin {
     jvm {
         javaToolchains {

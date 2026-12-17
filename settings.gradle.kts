@@ -17,6 +17,7 @@ include("projects:mediaktor-koin")
 include("integrationTests:integrationTestSimple")
 include("integrationTests:integrationTestMultipleArgs")
 include("integrationTests:integrationTestDiamond")
+include("integrationTests:kmpTest")
 
 include("samples:ktorSample")
 

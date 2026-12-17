@@ -9,7 +9,6 @@ package mediaktor.core.annotations
  */
 @Target(AnnotationTarget.FUNCTION)
 annotation class RequestHandler(val lifespan: HandlerLifespan = HandlerLifespan.SINGLE)
-
 /**
  * Notification handlers are called on [mediaktor.core.interfaces.Mediator.publish].
  * Many notification handlers are allowed for each request type. Subtypes of the

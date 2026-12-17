@@ -7,19 +7,20 @@ import handlers.WriteInventoryCommand
 import mediaktor.core.interfaces.Mediator
 import io.ktor.http.*
 import io.ktor.server.application.*
-import io.ktor.server.netty.*
+import io.ktor.server.cio.CIO
+import io.ktor.server.engine.embeddedServer
 import io.ktor.server.response.*
 import io.ktor.server.routing.*
 import mediaktor.koin.provideMediator
+import org.koin.core.context.startKoin
 import org.koin.core.module.dsl.singleOf
 import org.koin.dsl.module
-import org.koin.ktor.ext.inject
-import org.koin.ktor.plugin.Koin
+import org.koin.mp.KoinPlatform
 import repositories.ReadRepository
 import repositories.WriteRepository
 
 fun main(args: Array<String>) {
-    EngineMain.main(args)
+    embeddedServer(CIO, port=8080, host="0.0.0.0", module = Application::module).start(wait=true)
 }
 
 
@@ -34,11 +35,9 @@ fun Application.module() {
         provideMediator()
     }
 
-    install(Koin) {
-        modules(appModule)
-    }
+    startKoin { modules(appModule) }
 
-    val mediator by inject<Mediator>()
+    val mediator = KoinPlatform.getKoin().get<Mediator>()
 
     // for simplicity everything in GETs
     routing {

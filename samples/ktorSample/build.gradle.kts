@@ -49,5 +49,5 @@ kotlin {
 
 dependencies {
     // or io.github.hashibane.mediaktor-koin:<version>
-    add("kspNative", ":projects:mediaktor-koin")
+    add("kspNative", project(":projects:mediaktor-koin"))
 }

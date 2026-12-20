@@ -19,7 +19,8 @@ include("integrationTests:integrationTestMultipleArgs")
 include("integrationTests:integrationTestDiamond")
 include("integrationTests:kmpTest")
 
-include("samples:ktorSample")
+include("samples:ktorNative")
 
 rootProject.name = "MediaKtor"
 include("docs")
+include("samples:ktorJvm")
